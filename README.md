@@ -1,105 +1,314 @@
 # QUANT STRATEGY AUTOPSY
-## Multi-Market Strategy Robustness and Failure Detection Engine
+### A Multi-Market Quantitative Research, Strategy Robustness & Failure Detection Engine
 
-A modular Python research framework for evaluating strategy fragility, out-of-sample behavior, execution costs, drawdowns, parameter sensitivity, market regimes, and Monte Carlo downside. Built as a quantitative research portfolio project.
+**QUANT STRATEGY AUTOPSY** is a Python-based quantitative research project designed to investigate trading strategies beyond simple backtesting.
 
-> Research software only. Not investment advice. Results depend on data quality and modeling assumptions. Synthetic sample data is not real market history.
+Instead of focusing only on historical profitability, the engine aims to analyze strategy performance, risk exposure, market behavior, robustness, and potential weaknesses across multiple financial markets.
 
-## Features
-- Common OHLCV CSV interface for BTCUSDT, ETHUSDT, XAUUSD, and NIFTY50.
-- Timestamp parsing, sorting, duplicate and OHLC validation, gap reporting.
-- EMA crossover, momentum, RSI/z-score mean reversion, rolling breakout, buy-and-hold.
-- Next-bar-open execution, long/short positions, stop/target, risk-based or fixed size, fees, slippage, equity and trade logs.
-- Performance metrics, parameter grid, regime labels, trade bootstrap Monte Carlo, chronological walk-forward utility.
-- Heuristic strategy autopsy, Excel/CSV exports, Plotly charts, Streamlit UI, pytest tests.
+The project combines algorithmic strategy testing, historical market data analysis, performance analytics, and robustness evaluation through an interactive Streamlit dashboard.
 
-## Architecture
-See `docs/architecture.md`. Research assumptions and limitations: `docs/methodology.md`.
+> **Core objective:** Determine whether a trading strategy demonstrates meaningful historical performance and robustness—or whether its results may be driven by overfitting, market conditions, or fragile assumptions.
 
-## Windows / VS Code installation
-Install Python 3.11+ and Git. Open this folder in VS Code, then in PowerShell:
+---
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+## Project Overview
+
+Traditional backtesting often focuses on metrics such as net profit, win rate, and risk-to-reward ratio.
+
+However, a strategy can appear profitable historically while remaining vulnerable to drawdowns, changing market conditions, parameter sensitivity, or unrealistic execution assumptions.
+
+QUANT STRATEGY AUTOPSY is designed to explore these weaknesses through a structured quantitative research workflow.
+
+### Key Features
+
+- Multi-market historical data analysis
+- OHLCV CSV and Excel data import
+- Historical candle data validation
+- Strategy backtesting
+- Technical strategy testing
+- Smart Money Concepts (SMC) research
+- Strategy combination testing
+- Performance and risk analytics
+- Parameter sensitivity analysis
+- Market regime analysis
+- Monte Carlo robustness testing
+- Walk-forward evaluation
+- Strategy weakness and failure investigation
+- Interactive Streamlit dashboard
+- Excel-based research report export
+
+---
+
+## Supported Markets
+
+The research engine is designed to support historical data analysis across multiple asset classes.
+
+| Market | Instrument |
+|---|---|
+| Cryptocurrency | BTCUSDT |
+| Cryptocurrency | ETHUSDT |
+| Gold | XAUUSD |
+| Indian Equity Index | NIFTY 50 |
+
+The engine can be extended to additional markets by supplying compatible historical candle data.
+
+---
+
+## Strategy Research Modules
+
+### 1. EMA Crossover Strategy
+A trend-following strategy based on the relationship between fast and slow Exponential Moving Averages.
+
+Features:
+- Adjustable fast EMA
+- Adjustable slow EMA
+- Bullish and bearish crossover signals
+- Historical performance evaluation
+
+### 2. Momentum Strategy
+A strategy designed to investigate whether directional price momentum can generate exploitable trading signals.
+
+### 3. Mean Reversion Strategy
+A strategy that investigates whether prices deviate from their average and subsequently revert toward it.
+
+### 4. Breakout Strategy
+A strategy designed to evaluate price movements beyond previously established ranges.
+
+### 5. Smart Money Concepts (SMC)
+
+The SMC research module investigates price-action structures and liquidity-related trading concepts.
+
+Potential components include:
+
+- Break of Structure (BOS)
+- Change of Character (CHOCH)
+- Order Blocks
+- Fair Value Gaps (FVG)
+- Liquidity Sweeps
+
+**Important:** OHLCV-based SMC signals are approximations derived from candle data. They do not represent institutional order placement or actual hidden market liquidity.
+
+### 6. Order Flow Research
+
+The project includes an order-flow research direction for studying market pressure and directional behavior.
+
+True order-flow analysis requires suitable trade-level or bid/ask data. Candle-based proxies should not be interpreted as equivalent to actual order-book or transaction-level order flow.
+
+---
+
+## Quantitative Research & Robustness
+
+The project is designed to investigate more than a strategy's final account balance.
+
+### Performance Analytics
+
+Research metrics may include:
+
+- Net Profit
+- Total Return
+- Win Rate
+- Profit Factor
+- Maximum Drawdown
+- Average Trade Return
+- Number of Trades
+- Risk-Reward Statistics
+- Equity Curve Analysis
+
+### Parameter Sensitivity
+
+Evaluate how strategy performance changes when parameters are modified.
+
+The purpose is to investigate whether a strategy performs consistently across reasonable parameter choices or depends heavily on a narrow configuration.
+
+### Market Regime Analysis
+
+Investigate strategy behavior under different market conditions, such as:
+
+- Trending markets
+- Sideways markets
+- High-volatility periods
+- Low-volatility periods
+
+### Monte Carlo Simulation
+
+Use randomized trade-sequence analysis to investigate the potential variability of strategy outcomes.
+
+This can help assess possible drawdown behavior and the sensitivity of results to the sequence of trades.
+
+### Walk-Forward Evaluation
+
+Evaluate strategies across sequential historical periods to investigate whether performance persists beyond the period used for initial strategy development.
+
+### Strategy Autopsy
+
+The central research objective is to investigate potential strategy weaknesses, including:
+
+- Excessive drawdown
+- Parameter instability
+- Dependence on specific market conditions
+- Limited trade sample size
+- Performance deterioration across periods
+- Potential overfitting
+- Weaknesses in risk-adjusted performance
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core research and backtesting engine |
+| Pandas | Historical data processing |
+| NumPy | Numerical analysis |
+| Streamlit | Interactive research dashboard |
+| Excel | Historical data input and research report output |
+| Git & GitHub | Version control and project development |
+
+---
+
+## Project Workflow
+
+```text
+Historical Market Data
+        |
+        v
+Data Import & Validation
+        |
+        v
+Strategy Selection
+        |
+        v
+Signal Generation
+        |
+        v
+Historical Backtesting
+        |
+        v
+Performance & Risk Analytics
+        |
+        v
+Robustness Testing
+        |
+        v
+Market Regime Analysis
+        |
+        v
+Strategy Autopsy
+        |
+        v
+Research Dashboard & Excel Report
+```
+
+---
+
+## Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Open the Project
+
+```bash
+cd quant-strategy-autopsy
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### 4. Activate the Environment
+
+**Windows:**
+
+```bash
+.venv\Scripts\activate
+```
+
+### 5. Install Dependencies
+
+```bash
 pip install -r requirements.txt
-python data/sample/generate_sample.py
 ```
 
-If PowerShell blocks activation, use `Set-ExecutionPolicy -Scope Process Bypass` in that terminal, then activate again.
+### 6. Launch the Dashboard
 
-## Dataset format
-Each market/timeframe can have its own CSV. Required headers:
-
-`timestamp,open,high,low,close,volume`
-
-Timestamp should be ISO-8601, ideally timezone-aware UTC. For NIFTY or XAU session-based data, choose a consistent vendor/session convention and use `session_aware=True` in code. Holidays and session gaps are not automatically reconstructed. Do not combine spot, futures, and options into one price series without contract metadata.
-
-## Run CLI backtest
-```powershell
-python main.py --data data/sample/sample_btcusdt_1h.csv --timeframe 1h --market BTCUSDT --strategy ema --capital 100000 --output reports/ema_btc
-```
-Strategies: `ema`, `momentum`, `mean_reversion`, `breakout`, `buy_hold`. Reports include `trade_log.csv`, `equity_curve.csv`, and `research_report.xlsx`.
-
-## Launch dashboard
-```powershell
-streamlit run app.py
-```
-Select dataset, market, timeframe, strategy and execution assumptions in the sidebar.
-
-## Run tests
-```powershell
-pytest -q
+```bash
+python -m streamlit run app.py
 ```
 
-## Research workflow
-1. Inspect and document source, timezone, market type, survivorship and missing-data concerns.
-2. Validate data and review the quality report.
-3. Define a hypothesis and strategy parameters before testing.
-4. Use training data for exploratory parameter sensitivity only.
-5. Freeze parameters and evaluate chronologically out-of-sample.
-6. Stress fees, slippage, sample size, regime exposure and bootstrap downside.
-7. Read the autopsy as a collection of warnings—not a guarantee or a pass/fail certification.
+The dashboard should open in your browser.
 
-## Metrics
-Total return, net profit, win rate, average win/loss, expectancy, profit factor, Sharpe, Sortino, maximum drawdown, recovery, Calmar, annualized volatility, trade count, exposure, streaks and average holding bars.
+---
 
-## Important limitations
-- The initial engine uses generic OHLCV, not exchange-specific matching engines.
-- No funding history, liquidation engine, options greeks/expiry, borrow fees, corporate actions, or market-specific lot/tick rules are built in.
-- Market calendars are not bundled; session gaps are treated as informational.
-- Candle-based stops/targets use conservative stop-first when both are hit.
-- Strategy signals are simple baselines, not claims of alpha.
-- Walk-forward currently tests supplied frozen parameters; automated train-window parameter selection should be added with careful nested validation.
-- Monte Carlo bootstrap is not a market-regime or execution simulator.
-- Robustness score is a transparent heuristic, not a probability of future profitability.
+## Historical Data Requirements
 
-## Example report
-Run the CLI against the included synthetic dataset to generate a reproducible software demonstration. It is intentionally not presented as real historical performance.
+The project requires historical candle data to perform backtesting.
 
-## Roadmap
-- Exchange-specific calendars and instrument metadata.
-- Funding, borrow, liquidation and futures contract simulation.
-- Multi-asset portfolio accounting and correlated exposure.
-- Nested walk-forward parameter selection and purged time-series validation.
-- More detailed cost models and lower-timeframe intrabar execution.
-- Report cards with data provenance and reproducibility metadata.
+Recommended data format:
 
-## GitHub publishing
-```powershell
-git init
-git add .
-git commit -m "Build Quant Strategy Autopsy research engine"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/quant-strategy-autopsy.git
-git push -u origin main
-```
+| Column | Description |
+|---|---|
+| Open | Opening price |
+| High | Highest price |
+| Low | Lowest price |
+| Close | Closing price |
+| Volume | Traded volume |
+| Timestamp | Optional candle date and time |
 
-## Excel candle upload and currency display
+The data should be chronologically ordered and use consistent candle intervals.
 
-The dashboard now requires a user-provided `.xlsx` or `.xls` historical candle workbook (or a valid local Excel path) before a backtest can run. It reads the first worksheet and requires columns named `timestamp`, `open`, `high`, `low`, `close`, and `volume`. Use one candle per row and timestamps in a consistent timezone. CSV is no longer accepted by the dashboard uploader.
+When timestamps are absent, the data can be treated as sequential candles, but calendar-based analysis and missing-candle detection may not be available.
 
-Currency display is configured separately from backtest calculations. BTCUSDT, ETHUSDT, and XAUUSD are treated as USD-quoted instruments for this display convention; NIFTY50 is treated as INR. Enter a manual conversion rate to display estimated P&L in another report currency. This is a user-supplied display conversion, not a live FX feed, and does not change fills, fees, or the instrument-currency backtest ledger. Futures, options, contract multipliers, margin, and funding need instrument-specific specifications before being modeled realistically.
+---
 
-SMC options expose BOS/structure break, liquidity sweep, Fair Value Gap and Order Block confirmation separately. These are transparent OHLC rule-based approximations; they cannot infer true institutional order flow or subjective SMC annotations from candle data alone.
+## Research Limitations
+
+This project is a quantitative research and strategy evaluation tool, not a guarantee of future trading performance.
+
+Backtest results can be affected by:
+
+- Historical data quality
+- Transaction costs
+- Slippage
+- Funding rates
+- Liquidity
+- Market impact
+- Execution assumptions
+- Strategy parameter selection
+- Overfitting
+- Changes in market structure
+
+A strategy that performs well historically may fail in live markets.
+
+SMC and order-flow modules based only on OHLCV data are approximations and should not be treated as substitutes for granular market data.
+
+---
+
+## Project Goals
+
+The long-term goal is to build a modular quantitative research framework capable of evaluating trading strategies across markets and identifying weaknesses before strategies are considered for live deployment.
+
+The project emphasizes:
+
+- Quantitative thinking
+- Algorithmic strategy development
+- Risk analysis
+- Research methodology
+- Strategy robustness
+- Multi-market evaluation
+- Data-driven decision making
+
+---
+
+## Disclaimer
+
+This project is intended for educational, quantitative research, and strategy testing purposes only.
+
+It does not provide investment advice or guarantee profitability. Historical backtesting is not a reliable predictor of future performance.
+
+---
