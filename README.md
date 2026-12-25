@@ -1,3 +1,5 @@
+<img width="1916" height="1067" alt="image" src="https://github.com/user-attachments/assets/d9ac33cd-0629-4bfe-8e9f-cb1c8c4b40d7" />
+
 # Quant Strategy Autopsy
 ### Quantitative Trading Research | Strategy Robustness | Risk & Performance Analysis
 
